@@ -1,0 +1,235 @@
+/* Import a sporty font (Optional) */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #e53935; /* Sporty Red */
+    --secondary-color: #1e88e5; /* Sporty Blue */
+    --dark-bg: #1a1a1a;
+    --light-text: #ffffff;
+    --form-bg: rgba(255, 255, 255, 0.95);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* 2. Landing Page Background */
+#landing-page {
+    /* Adjust this height to control the main viewing area */
+    height: 100vh; 
+    
+    /* Placeholder for a sporty background image */
+    background-image: url('https://images.unsplash.com/photo-1549476464-3294025b4104?fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Optional: adds a parallax-like effect */
+    
+    /* Padding to push content below the fixed navbar */
+    padding-top: 80px; 
+    
+    /* Required for absolute positioning of the login form inside */
+    position: relative; 
+}
+
+
+/* 1. Horizontal Navigation Bar (Fixed Position) */
+.navbar {
+    width: 100%;
+    height: 80px;
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    
+    /* CSS Position: fixed */
+    position: fixed; 
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Ensure it stays on top of other elements */
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.logo-title {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 5px;
+}
+
+.navbar h1 {
+    font-size: 1.8em;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--light-text);
+    font-weight: 700;
+    padding: 10px 15px;
+    transition: color 0.3s, background-color 0.3s;
+    border-radius: 5px;
+}
+
+/* Pseudo Class: :hover for Navigation Items */
+.nav-links a:hover {
+    color: var(--primary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+
+/* 3. Login Form Styling (Innovative Design & Absolute Position) */
+.login-container {
+    /* Absolute Position: Centering the form on the landing page */
+    position: absolute;
+    top: 55%; 
+    left: 80%; 
+    transform: translate(-50%, -50%); 
+    
+    /* Adjust the 'left' property to move it to the right side: */
+    /* top: 50%; left: 80%; transform: translate(-50%, -50%); */
+    
+    /* Or keep it centered for maximum visibility: */
+    /* top: 50%; left: 50%; transform: translate(-50%, -50%); */
+    
+    width: 380px;
+    max-width: 90%;
+}
+
+.login-form {
+    background-color: var(--form-bg);
+    padding: 40px 30px;
+    
+    /* Rounded Corners */
+    border-radius: 15px; 
+    
+    /* Box Shadow */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+    
+    border-top: 5px solid var(--primary-color); /* A sporty highlight */
+}
+
+.login-form h2 {
+    text-align: center;
+    color: var(--dark-bg);
+    margin-bottom: 25px;
+    font-size: 2em;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 10px;
+}
+
+/* Form Styles */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #333;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ccc;
+    
+    /* Rounded Corners */
+    border-radius: 8px; 
+    
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Pseudo Class: :focus for Form Elements */
+.login-form input[type="text"]:focus,
+.login-form input[type="password"]:focus {
+    border-color: var(--primary-color); 
+    outline: none;
+    
+    /* Box Shadow on focus */
+    box-shadow: 0 0 8px rgba(229, 57, 53, 0.6); 
+    background-color: #fff8f8;
+}
+
+.forgot-link {
+    text-align: right;
+    margin-bottom: 25px;
+}
+
+.forgot-link a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.3s;
+}
+
+/* Pseudo Class: :hover for links */
+.forgot-link a:hover {
+    text-decoration: underline;
+    color: var(--primary-color);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    border: none;
+    
+    /* Rounded Corners */
+    border-radius: 8px; 
+    
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    text-transform: uppercase;
+}
+
+/* Pseudo Class: :hover and :focus for Button */
+.login-btn:hover,
+.login-btn:focus {
+    background-color: #d32f2f; /* Darker red on hover */
+    box-shadow: 0 4px 15px rgba(229, 57, 53, 0.5);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.signup-link a {
+    color: var(--secondary-color);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
